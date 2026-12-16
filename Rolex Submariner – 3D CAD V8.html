@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rolex Submariner – 3D CAD V8</title>
+<meta name="claude:search" content="Interactive 3D CAD model of a Rolex Submariner 126610LN wristwatch (version 8). Drag to rotate, pinch or scroll to zoom, switch front, side and back views, explode the parts, change dial colour and background, rotate the bezel and export an STL. Dark studio look; similar to a product configurator or watch viewer.">
+<style>
+:root {
+  --bg: #0b1730;
+  --fg: #eceef1;
+  --card: rgba(14, 24, 46, 0.82);
+  --bd: rgba(255, 255, 255, 0.16);
+  --ac: #4f86d9;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  height: 100%;
+}
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+#c {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#ui {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  pointer-events: none;
+}
+button {
+  pointer-events: auto;
+  font: 600 13.5px "Inter", system-ui, -apple-system, sans-serif;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: inherit;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+}
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+}
+button:active {
+  transform: translateY(0);
+}
+button.p {
+  background: #1b4b91;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+#t {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+#t b {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: block;
+}
+#p {
+  position: fixed;
+  right: 12px;
+  top: calc(44px + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  font-size: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  width: 178px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+.sw {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sw span {
+  width: 100%;
+  font-weight: 600;
+  opacity: 0.9;
+}
+.sw b {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.12s ease;
+}
+.sw b:hover {
+  transform: scale(1.08);
+}
+.sw b.on {
+  outline: 2px solid #6ba3f7;
+  outline-offset: 2px;
+}
+#p label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 500;
+}
+#p label.chk {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+#p.h {
+  display: none;
+}
+#m {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  font-size: 12px;
+  opacity: 0.78;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="t">
+  <b>Rolex Submariner · Ref. 126610LN (V8)</b>
+  Drag to rotate · scroll/pinch to zoom<br>
+  <span id="s"></span>
+</div>
+<div id="m"></div>
+<div id="p" class="h">
+  <div class="sw">
+    <span>Dial &amp; bezel</span>
+    <b data-d="black" class="on" style="background:#050506" title="126610LN Jet Black"></b>
+    <b data-d="blue" style="background:#0b2a66" title="126619LB Royal Blue"></b>
+    <b data-d="green" style="background:#0b4a2c" title="126610LV Submariner Green"></b>
+  </div>
+  <div class="sw">
+    <span>Background</span>
+    <b data-g="navy" class="on" style="background:#0b1730" title="Sea Navy Blue"></b>
+    <b data-g="light" style="background:#e9ebee" title="Studio Light"></b>
+    <b data-g="black" style="background:#000000" title="Obsidian Black"></b>
+  </div>
+  <label>Bezel rotation (120-click)
+    <input id="bz2" type="range" min="0" max="360" step="3" value="0" style="width:100%">
+  </label>
+  <label class="chk">
+    <input type="checkbox" id="dt" checked> Date window (cyclops)
+  </label>
+</div>
+<div id="ui">
+  <button id="bv">Front view</button>
+  <button id="bs">Side view</button>
+  <button id="bk">Back view</button>
+  <button id="bx">Exploded</button>
+  <button id="br">Auto-spin</button>
+  <button id="bt">Settings</button>
+  <button id="be" class="p">Export STL</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  var T = THREE;
+  var cv = document.getElementById('c');
+  var $ = function (id) { return document.getElementById(id); };
+  if (!T) {
+    document.body.innerHTML = '<p style="padding:20px;color:#fff">three.js failed to load.</p>';
+    return;
+  }
+
+  /* ============================================================================
+     1. WEBGL2 PBR RENDERER & HIGH-CONTRAST STUDIO PMREM ENVIRONMENT
+     ============================================================================ */
+  var R = new T.WebGLRenderer({
+    canvas: cv,
+    antialias: true,
+    alpha: false,
+    powerPreference: 'high-performance',
+    preserveDrawingBuffer: false
+  });
+  R.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 2), 3));
+  R.outputEncoding = T.sRGBEncoding;
+  R.toneMapping = T.ACESFilmicToneMapping;
+  R.toneMappingExposure = 1.05;
+  R.physicallyCorrectLights = true;
+  R.shadowMap.enabled = true;
+  R.shadowMap.type = T.PCFSoftShadowMap;
+
+  var S = new T.Scene();
+  S.background = new T.Color(0x0b1730);
+  document.body.style.color = '#eceef1';
+
+  var cam = new T.PerspectiveCamera(28, 1, 1, 600);
+
+  /* High-contrast studio environment: dark ambient cavity + crisp softboxes
+     so 904L Oystersteel has bold specular contrast while jet-black Cerachrom
+     and lacquer dial remain deep #030304 without washing out to grey */
+  var es = new T.Scene();
+  es.background = new T.Color(0x070a10);
+
+  function addStudioPanel(w, h, x, y, z, hex, intensity) {
+    var col = new T.Color(hex).multiplyScalar(intensity);
+    var mat = new T.MeshBasicMaterial({ color: col, side: T.DoubleSide });
+    var mesh = new T.Mesh(new T.PlaneGeometry(w, h), mat);
+    mesh.position.set(x, y, z);
+    mesh.lookAt(0, 0, 0);
+    es.add(mesh);
+  }
+
+  addStudioPanel(88, 44, -22, 74, 58, 0xffffff, 9.5);
+  addStudioPanel(22, 112, -84, 10, 42, 0xf2f7ff, 7.0);
+  addStudioPanel(24, 112, 86, -6, 44, 0xfffaf2, 7.2);
+  addStudioPanel(80, 80, 46, 48, 52, 0x020305, 0.15);
+  addStudioPanel(80, 80, -52, -48, 48, 0x020305, 0.15);
+  addStudioPanel(140, 26, 0, -70, 46, 0xd4dfee, 3.0);
+  addStudioPanel(95, 70, 0, 26, -86, 0xe4edfa, 4.6);
+
+  var pmrem = new T.PMREMGenerator(R);
+  pmrem.compileEquirectangularShader();
+  S.environment = pmrem.fromScene(es, 0.016).texture;
+
+  /* ============================================================================
+     2. PROCEDURAL 904L OYSTERSTEEL, WHITE-GOLD & SAPPHIRE PBR MATERIALS
+     ============================================================================ */
+  var brushCanvas = document.createElement('canvas');
+  brushCanvas.width = 32;
+  brushCanvas.height = 1024;
+  var bCtx = brushCanvas.getContext('2d');
+  for (var y = 0; y < 1024; y++) {
+    var baseV = 126 + (Math.random() - 0.5) * 98;
+    for (var x = 0; x < 32; x++) {
+      var streak = Math.max(40, Math.min(248, (baseV + (Math.random() - 0.5) * 30) | 0));
+      bCtx.fillStyle = 'rgb(' + streak + ',' + streak + ',' + streak + ')';
+      bCtx.fillRect(x, y, 1, 1);
+    }
+  }
+  var brushTex = new T.CanvasTexture(brushCanvas);
+  brushTex.wrapS = brushTex.wrapT = T.RepeatWrapping;
+  brushTex.repeat.set(2, 1);
+  brushTex.anisotropy = 8;
+
+  /* Satin-brushed 904L Oystersteel (top lug surfaces, bracelet links, caseback medallion) */
+  var steel = new T.MeshPhysicalMaterial({
+    color: 0xcbd0d5,
+    metalness: 0.96,
+    roughness: 0.34,
+    roughnessMap: brushTex,
+    bumpMap: brushTex,
+    bumpScale: 0.032,
+    envMapIntensity: 1.05,
+    side: T.DoubleSide
+  });
+
+  /* Mirror-polished 904L Oystersteel (case flanks, chamfers, bezel teeth, crown, crown guards) */
+  var steelP = new T.MeshPhysicalMaterial({
+    color: 0xe8ecf0,
+    metalness: 0.98,
+    roughness: 0.12,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.06,
+    envMapIntensity: 1.25,
+    side: T.DoubleSide
+  });
+
+  /* 18ct White Gold hands & marker surrounds */
+  var whiteGoldM = new T.MeshPhysicalMaterial({
+    color: 0xf2f4f6,
+    metalness: 1.0,
+    roughness: 0.08,
+    envMapIntensity: 1.35,
+    side: T.DoubleSide
+  });
+
+  /* Chromalight luminous fill (bright crisp white in daylight, subtle aqua glow) */
+  var lumeM = new T.MeshStandardMaterial({
+    color: 0xf4f8f6,
+    roughness: 0.38,
+    metalness: 0.02,
+    emissive: 0x183c48,
+    emissiveIntensity: 0.38
+  });
+
+  /* Ultra-clear anti-reflective sapphire crystal */
+  var glassM = new T.MeshPhysicalMaterial({
+    color: 0xffffff,
+    metalness: 0.0,
+    roughness: 0.01,
+    transparent: true,
+    opacity: 0.014,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.01,
+    envMapIntensity: 0.38,
+    depthWrite: false
+  });
+
+  /* ============================================================================
+     3. HIGH-RESOLUTION CANVAS GENERATORS (DIAL R=14.55MM, BEZEL R=19.95MM, REHAUT)
+     ============================================================================ */
+  var HAS_DATE = true;
+  var CUR_THEME = 'black';
+  var DATE_STR = String(new Date().getDate());
+
+  var DIAL_THEMES = {
+    black: ['#060708', '#020203'],
+    blue:  ['#0d3175', '#04122e'],
+    green: ['#0b4d2e', '#031c10']
+  };
+  var INSERT_THEMES = {
+    black: ['#030304', '#010102'],
+    blue:  ['#0e3580', '#05173b'],
+    green: ['#0c5734', '#032112']
+  };
+
+  function makeCanvas(size, outerRadiusMM) {
+    var canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    return {
+      cv: canvas,
+      c: canvas.getContext('2d'),
+      C: size / 2,
+      k: (size / 2) / outerRadiusMM,
+      N: size,
+      R: outerRadiusMM
+    };
+  }
+
+  /* Dial outer radius = 14.55 mm -> N = 4096 */
+  var D = makeCanvas(4096, 14.55);
+  /* Cerachrom Bezel Insert: inner = 15.40 mm, outer = 19.95 mm (4.55 mm radial width) -> N = 4096 */
+  var I = makeCanvas(4096, 19.95);
+  var I_BUMP = makeCanvas(2048, 19.95);
+  /* Engraved Rehaut: inner = 14.55 mm, outer = 15.40 mm -> N = 2048 */
+  var H = makeCanvas(2048, 15.40);
+
+  function drawText(o, txt, xMM, yMM, szMM, col, weight, lsMM, scaleX, fontFam) {
+    var c = o.c;
+    c.save();
+    c.translate(o.C + xMM * o.k, o.C + yMM * o.k);
+    if (scaleX) c.scale(scaleX, 1);
+    c.fillStyle = col;
+    c.font = (weight || 600) + ' ' + (szMM * o.k) + 'px ' + (fontFam || '"Helvetica Neue", Helvetica, Arial, sans-serif');
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    if ('letterSpacing' in c) c.letterSpacing = (lsMM || 0) * o.k + 'px';
+    c.fillText(txt, 0, 0);
+    c.restore();
+  }
+
+  function drawRadialText(o, txt, ang, radMM, szMM, col, weight, flipBottom, scaleX) {
+    var c = o.c;
+    c.save();
+    c.translate(o.C + Math.sin(ang) * radMM * o.k, o.C - Math.cos(ang) * radMM * o.k);
+    var rot = ang + (flipBottom && Math.cos(ang) < -0.05 ? Math.PI : 0);
+    c.rotate(rot);
+    if (scaleX) c.scale(scaleX, 1);
+    c.font = (weight || 700) + ' ' + (szMM * o.k) + 'px "Helvetica Neue", Helvetica, Arial, sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = col;
+    c.fillText(txt, 0, 0);
+    c.restore();
+  }
+
+  function drawLine(o, ang, r0MM, r1MM, wMM, col) {
+    var c = o.c, k = o.k;
+    c.strokeStyle = col;
+    c.lineWidth = wMM * k;
+    c.lineCap = 'butt';
+    c.beginPath();
+    c.moveTo(o.C + Math.sin(ang) * r0MM * k, o.C - Math.cos(ang) * r0MM * k);
+    c.lineTo(o.C + Math.sin(ang) * r1MM * k, o.C - Math.cos(ang) * r1MM * k);
+    c.stroke();
+  }
+
+  /* 5-Pointed Rolex Coronet Logo */
+  function drawRolexCoronet(o, xMM, yMM, scaleMM, col) {
+    var c = o.c, k = o.k;
+    c.save();
+    c.translate(o.C + xMM * k, o.C + yMM * k);
+    c.scale(scaleMM * k, scaleMM * k);
+    c.fillStyle = col;
+
+    var pearls = [
+      { px: -0.90, py: -0.34, pr: 0.105 },
+      { px: -0.48, py: -0.64, pr: 0.110 },
+      { px:  0.00, py: -0.79, pr: 0.115 },
+      { px:  0.48, py: -0.64, pr: 0.110 },
+      { px:  0.90, py: -0.34, pr: 0.105 }
+    ];
+
+    c.beginPath();
+    c.moveTo(-0.54, 0.48);
+    c.bezierCurveTo(-0.74, 0.14, -0.84, -0.14, -0.86, -0.26);
+    c.lineTo(-0.80, -0.27);
+    c.bezierCurveTo(-0.68, -0.05, -0.54, 0.16, -0.42, 0.24);
+    c.bezierCurveTo(-0.44, 0.02, -0.47, -0.34, -0.47, -0.54);
+    c.lineTo(-0.40, -0.54);
+    c.bezierCurveTo(-0.34, -0.26, -0.24, 0.06, -0.16, 0.18);
+    c.bezierCurveTo(-0.10, -0.12, -0.05, -0.48, -0.03, -0.68);
+    c.lineTo(0.03, -0.68);
+    c.bezierCurveTo(0.05, -0.48, 0.10, -0.12, 0.16, 0.18);
+    c.bezierCurveTo(0.24, 0.06, 0.34, -0.26, 0.40, -0.54);
+    c.lineTo(0.47, -0.54);
+    c.bezierCurveTo(0.47, -0.34, 0.44, 0.02, 0.42, 0.24);
+    c.bezierCurveTo(0.54, 0.16, 0.68, -0.05, 0.80, -0.27);
+    c.lineTo(0.86, -0.26);
+    c.bezierCurveTo(0.84, -0.14, 0.74, 0.14, 0.54, 0.48);
+    c.closePath();
+    c.fill();
+
+    for (var i = 0; i < pearls.length; i++) {
+      var p = pearls[i];
+      c.beginPath();
+      c.arc(p.px, p.py, p.pr, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    c.beginPath();
+    c.ellipse(0, 0.55, 0.55, 0.19, 0, 0, Math.PI * 2);
+    c.ellipse(0, 0.55, 0.36, 0.09, 0, 0, Math.PI * 2, true);
+    c.fill();
+    c.restore();
+  }
+
+  /* ============================================================================
+     4. JET-BLACK DIAL TEXTURE (R = 14.55 MM, CRISP CHROMALIGHT MARKERS & SWISS MADE)
+     ============================================================================ */
+  function drawDial(themeKey) {
+    var o = D, c = o.c, k = o.k;
+    var th = DIAL_THEMES[themeKey];
+
+    var grad = c.createRadialGradient(o.C - 1.5 * k, o.C - 2.0 * k, 0, o.C, o.C, o.C);
+    grad.addColorStop(0, th[0]);
+    grad.addColorStop(0.75, th[1]);
+    grad.addColorStop(1, '#010102');
+    c.fillStyle = grad;
+    c.fillRect(0, 0, o.N, o.N);
+
+    /* Crisp white 60-minute track (r = 13.45 to 14.35 mm) */
+    for (var m = 0; m < 60; m++) {
+      if (m === 30) continue;
+      var isFive = (m % 5 === 0);
+      drawLine(o, m * Math.PI / 30, isFive ? 13.45 : 13.62, 14.35, isFive ? 0.14 : 0.075, '#f2f5f4');
+    }
+    drawLine(o, 29 * Math.PI / 30, 13.66, 14.35, 0.075, '#f2f5f4');
+    drawLine(o, 31 * Math.PI / 30, 13.66, 14.35, 0.075, '#f2f5f4');
+
+    function drawRoundIndex(xMM, yMM, lumeRMM) {
+      var rimR = lumeRMM + 0.17;
+      var rimGrad = c.createLinearGradient(
+        o.C + (xMM - rimR) * k, o.C + (yMM - rimR) * k,
+        o.C + (xMM + rimR) * k, o.C + (yMM + rimR) * k
+      );
+      rimGrad.addColorStop(0, '#ffffff');
+      rimGrad.addColorStop(0.45, '#bcc2c7');
+      rimGrad.addColorStop(0.75, '#f4f7f8');
+      rimGrad.addColorStop(1, '#8c9296');
+      c.fillStyle = rimGrad;
+      c.beginPath();
+      c.arc(o.C + xMM * k, o.C + yMM * k, rimR * k, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#f2f7f5';
+      c.beginPath();
+      c.arc(o.C + xMM * k, o.C + yMM * k, lumeRMM * k, 0, Math.PI * 2);
+      c.fill();
+
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 0.05 * k;
+      c.stroke();
+    }
+
+    function drawBatonIndex(cxMM, cyMM, wMM, hMM) {
+      var pad = 0.17;
+      var rimGrad = c.createLinearGradient(
+        o.C + (cxMM - wMM / 2 - pad) * k, o.C + (cyMM - hMM / 2 - pad) * k,
+        o.C + (cxMM + wMM / 2 + pad) * k, o.C + (cyMM + hMM / 2 + pad) * k
+      );
+      rimGrad.addColorStop(0, '#ffffff');
+      rimGrad.addColorStop(0.5, '#b6bcc1');
+      rimGrad.addColorStop(1, '#eef2f4');
+      c.fillStyle = rimGrad;
+      c.fillRect(
+        o.C + (cxMM - wMM / 2 - pad) * k,
+        o.C + (cyMM - hMM / 2 - pad) * k,
+        (wMM + pad * 2) * k,
+        (hMM + pad * 2) * k
+      );
+
+      c.fillStyle = '#f2f7f5';
+      c.fillRect(
+        o.C + (cxMM - wMM / 2) * k,
+        o.C + (cyMM - hMM / 2) * k,
+        wMM * k,
+        hMM * k
+      );
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 0.05 * k;
+      c.strokeRect(o.C + (cxMM - wMM / 2) * k, o.C + (cyMM - hMM / 2) * k, wMM * k, hMM * k);
+    }
+
+    function drawTriangle12() {
+      var outer = [[0, -8.82], [-1.42, -11.98], [1.42, -11.98]];
+      var inner = [[0, -9.38], [-1.07, -11.72], [1.07, -11.72]];
+
+      var rimGrad = c.createLinearGradient(o.C - 1.45 * k, o.C - 12.0 * k, o.C + 1.45 * k, o.C - 8.8 * k);
+      rimGrad.addColorStop(0, '#ffffff');
+      rimGrad.addColorStop(0.5, '#b8bec4');
+      rimGrad.addColorStop(1, '#f2f5f7');
+      c.fillStyle = rimGrad;
+      c.beginPath();
+      outer.forEach(function (pt, idx) {
+        idx ? c.lineTo(o.C + pt[0] * k, o.C + pt[1] * k) : c.moveTo(o.C + pt[0] * k, o.C + pt[1] * k);
+      });
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = '#f2f7f5';
+      c.beginPath();
+      inner.forEach(function (pt, idx) {
+        idx ? c.lineTo(o.C + pt[0] * k, o.C + pt[1] * k) : c.moveTo(o.C + pt[0] * k, o.C + pt[1] * k);
+      });
+      c.closePath();
+      c.fill();
+      c.strokeStyle = 'rgba(0,0,0,0.28)';
+      c.lineWidth = 0.05 * k;
+      c.stroke();
+    }
+
+    /* 8 round Chromalight hour indices at 1, 2, 4, 5, 7, 8, 10, 11 (r = 10.88 mm) */
+    [1, 2, 4, 5, 7, 8, 10, 11].forEach(function (hr) {
+      var ang = hr * Math.PI / 6;
+      var rad = 10.88;
+      drawRoundIndex(Math.sin(ang) * rad, -Math.cos(ang) * rad, 0.84);
+    });
+
+    drawTriangle12();
+    drawBatonIndex(-10.38, 0, 2.92, 0.90); /* 9 o'clock */
+    drawBatonIndex(0, 10.38, 0.90, 2.92);  /* 6 o'clock */
+
+    /* 3 o'clock Date Window Aperture (centered at x = 9.65 mm) */
+    if (HAS_DATE) {
+      var dx = 7.42, dy = -1.32, dw = 4.46, dh = 2.76;
+      c.fillStyle = '#181a1e';
+      c.fillRect(o.C + (dx - 0.18) * k, o.C + (dy - 0.18) * k, (dw + 0.36) * k, (dh + 0.36) * k);
+      c.fillStyle = '#b4b9be';
+      c.fillRect(o.C + (dx - 0.07) * k, o.C + (dy - 0.07) * k, (dw + 0.14) * k, (dh + 0.14) * k);
+      c.fillStyle = '#f8f8f6';
+      c.fillRect(o.C + dx * k, o.C + dy * k, dw * k, dh * k);
+
+      var dShad = c.createLinearGradient(0, o.C + dy * k, 0, o.C + (dy + 0.52) * k);
+      dShad.addColorStop(0, 'rgba(0,0,0,0.32)');
+      dShad.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = dShad;
+      c.fillRect(o.C + dx * k, o.C + dy * k, dw * k, 0.52 * k);
+
+      drawText(o, DATE_STR, dx + dw / 2, dy + dh / 2 + 0.09, 2.16, '#0c0d0f', 700, 0, 1.12, '"Helvetica Neue", Arial, sans-serif');
+    } else {
+      drawBatonIndex(10.38, 0, 2.92, 0.90);
+    }
+
+    /* Upper Dial Branding */
+    drawRolexCoronet(o, 0, -6.32, 1.15, '#f4f6f6');
+    drawText(o, 'ROLEX', 0, -4.48, 1.68, '#f6f8f8', 700, 0.18, 1.18, 'Georgia, "Times New Roman", serif');
+    drawText(o, HAS_DATE ? 'OYSTER PERPETUAL DATE' : 'OYSTER PERPETUAL', 0, -3.22, 0.63, '#ecefef', 600, 0.08, 1.02);
+
+    /* Lower Dial 4-Line Chronometer Stack */
+    drawText(o, 'SUBMARINER', 0, 4.08, 1.08, '#f6f8f8', 700, 0.10, 1.08);
+    drawText(o, '1000ft = 300m', 0, 5.20, 0.75, '#eef1f1', 500, 0.03, 1.04);
+    drawText(o, 'SUPERLATIVE CHRONOMETER', 0, 6.26, 0.57, '#ecefef', 600, 0.05, 1.02);
+    drawText(o, 'OFFICIALLY CERTIFIED', 0, 7.12, 0.57, '#ecefef', 600, 0.05, 1.02);
+
+    /* 6 o'clock SWISS [Coronet] MADE -- V5: moved up (inboard) so it sits clear of the
+       minute track (r = 13.45-14.35 mm) and below the 6 o'clock baton (ends r = 12.01 mm).
+       Block centred on r = 12.74 mm; SWISS / coronet / MADE are separated by >= 0.5 mm gaps. */
+    drawText(o, 'SWISS', -1.62, 12.74, 0.41, '#eef2f1', 600, 0.05);
+    drawRolexCoronet(o, 0, 12.72, 0.28, '#eef2f1');
+    drawText(o, 'MADE', 1.56, 12.74, 0.41, '#eef2f1', 600, 0.05);
+  }
+
+  /* ============================================================================
+     5. CERACHROM BEZEL INSERT (R = 15.40 TO 19.95 MM) WITH GEOMETRIC SUBMARINER GLYPHS
+     ============================================================================ */
+  /* Custom vector stroke renderer reproducing the authentic square-cornered,
+     flat-topped Rolex Submariner Cerachrom bezel numerals (10, 20, 30, 40, 50) */
+  function drawSubmarinerBezelDigits(o, k, text, ang, radMM, hMM, strokeWMM, fillCol, strokeCol) {
+    var ctx = o.c;
+    var glyphAdvance = 1.62;
+    var glyphW = 1.24;
+    var totalW = (text.length - 1) * glyphAdvance;
+    var halfH = hMM * 0.5;
+    var halfW = glyphW * 0.5;
+
+    ctx.save();
+    ctx.translate(o.cv.width / 2 + Math.sin(ang) * radMM * k, o.cv.height / 2 - Math.cos(ang) * radMM * k);
+    ctx.rotate(ang);
+    ctx.lineCap = 'butt';
+    ctx.lineJoin = 'miter';
+    ctx.miterLimit = 3;
+
+    function traceGlyph(ch, ox) {
+      var xL = (ox - halfW) * k;
+      var xR = (ox + halfW) * k;
+      var xM = ox * k;
+      var yT = -halfH * k;
+      var yB = halfH * k;
+      var yMid = 0;
+
+      ctx.beginPath();
+      if (ch === '1') {
+        /* Vertical stem with top-left flag & horizontal base serif */
+        ctx.moveTo((ox - 0.34) * k, yT + 0.22 * k);
+        ctx.lineTo(xM, yT);
+        ctx.lineTo(xM, yB);
+        ctx.moveTo((ox - 0.42) * k, yB);
+        ctx.lineTo((ox + 0.42) * k, yB);
+      } else if (ch === '2') {
+        /* Squared top arch, angled diagonal, flat bottom bar */
+        ctx.moveTo(xL, yT + 0.38 * k);
+        ctx.lineTo(xL, yT);
+        ctx.lineTo(xR, yT);
+        ctx.lineTo(xR, yMid - 0.05 * k);
+        ctx.lineTo(xL, yB);
+        ctx.lineTo(xR, yB);
+      } else if (ch === '3') {
+        /* Authentic Submariner flat-topped '3' with crisp horizontal top bar & squared lower loop */
+        ctx.moveTo(xL, yT);
+        ctx.lineTo(xR, yT);
+        ctx.lineTo(xM + 0.06 * k, yMid);
+        ctx.lineTo(xR, yMid);
+        ctx.lineTo(xR, yB);
+        ctx.lineTo(xL, yB);
+        ctx.lineTo(xL, yB - 0.34 * k);
+      } else if (ch === '4') {
+        /* Closed geometric triangle-stem '4' */
+        ctx.moveTo((ox + 0.22) * k, yB);
+        ctx.lineTo((ox + 0.22) * k, yT);
+        ctx.lineTo(xL, yMid + 0.22 * k);
+        ctx.lineTo(xR, yMid + 0.22 * k);
+      } else if (ch === '5') {
+        /* Squared top bar, vertical drop, squared lower bowl */
+        ctx.moveTo(xR, yT);
+        ctx.lineTo(xL, yT);
+        ctx.lineTo(xL, yMid - 0.04 * k);
+        ctx.lineTo(xR, yMid - 0.04 * k);
+        ctx.lineTo(xR, yB);
+        ctx.lineTo(xL, yB);
+        ctx.lineTo(xL, yB - 0.32 * k);
+      } else if (ch === '0') {
+        /* Squared-corner stadium '0' */
+        var r = 0.20 * k;
+        ctx.moveTo(xL + r, yT);
+        ctx.lineTo(xR - r, yT);
+        ctx.lineTo(xR, yT + r);
+        ctx.lineTo(xR, yB - r);
+        ctx.lineTo(xR - r, yB);
+        ctx.lineTo(xL + r, yB);
+        ctx.lineTo(xL, yB - r);
+        ctx.lineTo(xL, yT + r);
+        ctx.closePath();
+      }
+      ctx.stroke();
+    }
+
+    for (var i = 0; i < text.length; i++) {
+      var ox = -totalW * 0.5 + i * glyphAdvance;
+      if (strokeCol) {
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = (strokeWMM + 0.14) * k;
+        traceGlyph(text[i], ox);
+      }
+      ctx.strokeStyle = fillCol;
+      ctx.lineWidth = strokeWMM * k;
+      traceGlyph(text[i], ox);
+    }
+
+    ctx.restore();
+  }
+
+  function drawInsert(themeKey) {
+    var o = I, c = o.c, k = o.k;           /* k = 2048 / 19.95 mm */
+    var ob = I_BUMP, cb = ob.c, kb = ob.k;   /* kb = 1024 / 19.95 mm */
+    var th = INSERT_THEMES[themeKey];
+
+    /* Jet-black Cerachrom base across entire ring (r = 15.40 to 19.95 mm) */
+    var grad = c.createRadialGradient(o.C, o.C, 15.40 * k, o.C, o.C, 19.95 * k);
+    grad.addColorStop(0.0, th[1]);
+    grad.addColorStop(0.5, th[0]);
+    grad.addColorStop(1.0, th[1]);
+    c.fillStyle = grad;
+    c.fillRect(0, 0, o.N, o.N);
+
+    /* Neutral height for bump map (engraved platinum markings are recessed darker) */
+    cb.fillStyle = '#ececec';
+    cb.fillRect(0, 0, ob.N, ob.N);
+
+    var platCol = '#e6ebee';
+    var darkGroove = '#090a0c';
+    var bumpRecess = '#2e2e2e';
+
+    /* Minute hash marks 1..14, bold 5-min rectangular batons, and tangential 10, 20, 30, 40, 50 */
+    for (var m = 1; m < 60; m++) {
+      var ang = m * Math.PI / 30;
+      if (m % 10 === 0) {
+        drawSubmarinerBezelDigits(o, k, String(m), ang, 17.68, 2.34, 0.38, platCol, darkGroove);
+        drawSubmarinerBezelDigits(ob, kb, String(m), ang, 17.68, 2.34, 0.38, bumpRecess, null);
+      } else if (m % 5 === 0) {
+        /* Bold platinum-white 5-min rectangular batons (5, 15, 25, 35, 45, 55) */
+        drawLine(o, ang, 16.22, 19.14, 1.04, darkGroove);
+        drawLine(o, ang, 16.26, 19.10, 0.92, platCol);
+        drawLine(ob, ang, 16.26, 19.10, 0.92, bumpRecess);
+      } else if (m < 15) {
+        /* Crisp 1-minute hash marks from 1 to 14 */
+        drawLine(o, ang, 17.12, 19.14, 0.44, darkGroove);
+        drawLine(o, ang, 17.16, 19.10, 0.36, platCol);
+        drawLine(ob, ang, 17.16, 19.10, 0.36, bumpRecess);
+      }
+    }
+
+    /* 12 o'clock (0 min) Inverted Triangle Pip Base (3D round pearl sits on top at y=+17.75 mm) */
+    function drawZeroTriangle(ctx, scaleK, fillCol, edgeCol) {
+      var halfC = ctx.canvas.width / 2;
+      ctx.save();
+      if (edgeCol) {
+        ctx.fillStyle = edgeCol;
+        ctx.beginPath();
+        ctx.moveTo(halfC - 1.78 * scaleK, halfC - 19.46 * scaleK);
+        ctx.lineTo(halfC + 1.78 * scaleK, halfC - 19.46 * scaleK);
+        ctx.lineTo(halfC, halfC - 15.96 * scaleK);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.fillStyle = fillCol;
+      ctx.beginPath();
+      ctx.moveTo(halfC - 1.66 * scaleK, halfC - 19.38 * scaleK);
+      ctx.lineTo(halfC + 1.66 * scaleK, halfC - 19.38 * scaleK);
+      ctx.lineTo(halfC, halfC - 16.12 * scaleK);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    drawZeroTriangle(c, k, platCol, darkGroove);
+    drawZeroTriangle(cb, kb, bumpRecess, null);
+  }
+
+  /* ============================================================================
+     6. ENGRAVED REHAUT RING ("ROLEXROLEXROLEX" + 12 O'CLOCK CORONET, R=14.55..15.40MM)
+     ============================================================================ */
+  function drawRehaut() {
+    var o = H, c = o.c, k = o.k;
+    var grad = c.createRadialGradient(o.C, o.C, 14.55 * k, o.C, o.C, 15.40 * k);
+    grad.addColorStop(0.0, '#9ea4a8');
+    grad.addColorStop(0.5, '#c8ced2');
+    grad.addColorStop(1.0, '#8a9094');
+    c.fillStyle = grad;
+    c.fillRect(0, 0, o.N, o.N);
+
+    for (var m = 0; m < 60; m++) {
+      drawLine(o, m * Math.PI / 30, 14.57, 14.72, 0.06, '#484d52');
+    }
+
+    drawRolexCoronet(o, 0, -14.98, 0.25, '#44494e');
+    for (var i = 1; i < 12; i++) {
+      drawRadialText(o, 'ROLEX', i * Math.PI / 6, 14.98, 0.39, '#44494e', 700, true, 1.16);
+    }
+  }
+
+  drawDial('black');
+  drawInsert('black');
+  drawRehaut();
+
+  var maxAniso = R.capabilities.getMaxAnisotropy();
+  var dt = new T.CanvasTexture(D.cv);
+  var it = new T.CanvasTexture(I.cv);
+  var itBump = new T.CanvasTexture(I_BUMP.cv);
+  var ht = new T.CanvasTexture(H.cv);
+
+  [dt, it, ht].forEach(function (tex) {
+    tex.encoding = T.sRGBEncoding;
+    tex.anisotropy = maxAniso;
+    tex.minFilter = T.LinearMipmapLinearFilter;
+    tex.magFilter = T.LinearFilter;
+  });
+  itBump.anisotropy = maxAniso;
+
+  /* Deep jet-black lacquer dial material */
+  var dialM = new T.MeshPhysicalMaterial({
+    map: dt,
+    metalness: 0.04,
+    roughness: 0.28,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.10,
+    envMapIntensity: 0.72
+  });
+
+  /* High-contrast jet-black Cerachrom insert material */
+  var insertM = new T.MeshPhysicalMaterial({
+    map: it,
+    bumpMap: itBump,
+    bumpScale: 0.07,
+    metalness: 0.08,
+    roughness: 0.12,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.05,
+    envMapIntensity: 0.95,
+    side: T.FrontSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2
+  });
+
+  var ceramicBodyM = new T.MeshPhysicalMaterial({
+    color: 0x030304,
+    metalness: 0.08,
+    roughness: 0.12,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.05,
+    envMapIntensity: 0.95
+  });
+
+  var rehM = new T.MeshStandardMaterial({
+    map: ht,
+    metalness: 0.88,
+    roughness: 0.24,
+    envMapIntensity: 1.05
+  });
+
+  function setDial(key) {
+    CUR_THEME = key || CUR_THEME;
+    drawDial(CUR_THEME);
+    drawInsert(CUR_THEME);
+    var ceramicHex = ({ black: 0x030304, blue: 0x082259, green: 0x073b22 })[CUR_THEME] || 0x030304;
+    ceramicBodyM.color.setHex(ceramicHex);
+    dt.needsUpdate = true;
+    it.needsUpdate = true;
+    itBump.needsUpdate = true;
+  }
+
+  /* ============================================================================
+     7. 3D CAD GEOMETRY BUILDER (41MM OYSTER CASE, SEAMLESS LUGS, CLOSE CROWN & GUARDS)
+     ============================================================================ */
+  function rr(w, h, r) {
+    var s = new T.Shape();
+    var x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y);
+    s.lineTo(x + w - r, y);
+    s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + h - r);
+    s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h);
+    s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r);
+    s.quadraticCurveTo(x, y, x + r, y);
+    return s;
+  }
+
+  var W = new T.Group();
+  S.add(W);
+  var parts = {};
+
+  function add(name, geo, mat, x, y, z, grp) {
+    var m = new T.Mesh(geo, mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    m.castShadow = m.receiveShadow = true;
+    m.name = name;
+    (grp || W).add(m);
+    return m;
+  }
+
+  function lathe(pts, seg) {
+    return new T.LatheGeometry(
+      pts.map(function (p) { return new T.Vector2(p[0], p[1]); }),
+      seg || 180
+    ).rotateX(Math.PI / 2);
+  }
+
+  function gear(Ro, Ri, teeth, holeR, depth, zOff) {
+    var sh = new T.Shape();
+    var totalPts = teeth * 2;
+    for (var i = 0; i < totalPts; i++) {
+      var a = (i / totalPts) * Math.PI * 2;
+      var r = (i % 2 === 0) ? Ro : Ri;
+      var px = Math.cos(a) * r;
+      var py = Math.sin(a) * r;
+      if (i === 0) sh.moveTo(px, py);
+      else sh.lineTo(px, py);
+    }
+    sh.closePath();
+    if (holeR > 0) {
+      var hole = new T.Path();
+      hole.absarc(0, 0, holeR, 0, Math.PI * 2, true);
+      sh.holes.push(hole);
+    }
+    var g = new T.ExtrudeGeometry(sh, {
+      depth: depth,
+      bevelEnabled: true,
+      bevelSize: 0.12,
+      bevelThickness: 0.14,
+      bevelSegments: 2
+    });
+    g.translate(0, 0, zOff);
+    return g;
+  }
+
+  /* --- A. Unified 41 mm Oyster Mid-Case (R_outer = 20.15 mm, z = -5.8 to +2.5 mm) --- */
+  parts.case = add(
+    'case',
+    lathe([
+      [0, -5.8],
+      [18.8, -5.8],
+      [20.15, -4.9],
+      [20.15, 2.25],
+      [19.75, 2.50],
+      [15.25, 2.50],
+      [15.25, 0.80],
+      [0, 0.80]
+    ], 180),
+    steelP
+  );
+
+  /* Screw-down Oyster caseback with knurled flutes & satin central medallion (z = -7.2 mm) */
+  add('caseBackRing', gear(18.6, 18.0, 120, 15.8, 0.75, -6.65), steelP);
+  add('caseBackDisc', new T.CylinderGeometry(16.5, 16.5, 0.65, 120).rotateX(Math.PI / 2), steel, 0, 0, -6.88);
+
+  /* --- B. V8: REFINED CONVEX OYSTER FLANKS (ADDED LEFT-FLANK STEEL) & SEAMLESS LUGS ---
+     In V8, the left flank (sx = -1, 9 o'clock side) and right flank shoulders are enriched with
+     fuller, strictly convex 904L Oystersteel curvature that hugs the outer contour of the 41.2 mm
+     bezel (R = 20.60 mm) and sweeps in a single C2-continuous arc from the 9 o'clock equator (y = 0)
+     all the way to the lug tips (y = ±23.8 mm), eliminating any flat pinch or corner transition. */
+  function smoothstep(edge0, edge1, x) {
+    var t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function buildUnifiedOysterFlankAndLug(sx, sy) {
+    var nu = 72;
+    var positions = [];
+    var uvs = [];
+    var indices = [];
+
+    var yMax = 23.8;
+    var R_CASE = 20.15;
+
+    for (var iu = 0; iu <= nu; iu++) {
+      var u = iu / nu;
+      var yAbs = u * yMax;
+      var y = sy * yAbs;
+
+      /* Inner boundary: tucked safely inside the circular case wall for y < 13.0 mm
+         so it never protrudes into the 15.4 mm dial/rehaut/bezel aperture, then transitions smoothly
+         to the exact 21.0 mm lug opening (xIn = 10.50 mm). */
+      var tIn = smoothstep(10.5, 14.2, yAbs);
+      var xInnerArc = Math.sqrt(Math.max(10.5 * 10.5, 16.4 * 16.4 - Math.min(yAbs, 16.4) * Math.min(yAbs, 16.4)));
+      var xIn = xInnerArc * (1 - tIn) + 10.50 * tIn;
+
+      /* Outer boundary: single smooth convex Oyster arc from y = 0 to y = 23.8 mm.
+         On the left flank (sx < 0), extra stainless steel fullness (up to +0.55 mm along the 7-11 o'clock
+         shoulder) ensures a rich, uninterrupted convex curve wrapping smoothly around the bezel edge
+         and tapering gracefully into the 13.20 mm lug tip with zero sharp inflection points. */
+      var xCircle = (yAbs < R_CASE) ? Math.sqrt(Math.max(0, R_CASE * R_CASE - yAbs * yAbs)) : 0;
+      var tSpan = yAbs / yMax; // 0 at equator -> 1 at lug tip
+      /* Smooth C2 monotonic curve from 20.15 mm at y=0 to 13.20 mm at y=23.8 mm with fuller mid-shoulder */
+      var xOysterCurve = 20.15 - 6.95 * Math.pow(tSpan, 1.82);
+      if (sx < 0) {
+        /* Add subtle convex stainless-steel swell on the left flank so the 8-10 o'clock arc is extra smooth */
+        var leftSwell = 0.55 * Math.sin(Math.PI * Math.pow(tSpan, 0.88)) * (1 - smoothstep(18.5, yMax, yAbs));
+        xOysterCurve += leftSwell;
+      }
+      /* Smoothly blend from exact R_CASE circle near y = 0 into the continuous Oyster curve */
+      var wArc = smoothstep(0.0, 9.5, yAbs);
+      var xOut = xCircle * (1 - wArc) + xOysterCurve * wArc;
+
+      /* Top and bottom Z profiles match the mid-case (zTop = +2.46 mm, zBot = -5.40 mm) seamlessly
+         around the circular case body, then curve gracefully down along the lug length. */
+      var uDrop = smoothstep(11.0, yMax, yAbs);
+      var zTop = 2.46 - 4.26 * Math.pow(uDrop, 1.32);
+      var zBot = -5.40 + 0.45 * Math.pow(uDrop, 1.18);
+      var bev = 0.44 * (1 - 0.28 * uDrop);
+
+      var sec = [
+        [xIn,                  (zTop + zBot) * 0.5],
+        [xIn,                  zTop - bev],
+        [xIn + bev,            zTop],
+        [(xIn + xOut) * 0.5,   zTop + 0.03 * (1 - uDrop)],
+        [xOut - bev,           zTop],
+        [xOut,                 zTop - bev],
+        [xOut,                 (zTop + zBot) * 0.5],
+        [xOut,                 zBot + bev],
+        [xOut - bev,           zBot],
+        [(xIn + xOut) * 0.5,   zBot],
+        [xIn + bev,            zBot],
+        [xIn,                  zBot + bev]
+      ];
+
+      for (var iv = 0; iv <= sec.length; iv++) {
+        var pt = sec[iv % sec.length];
+        positions.push(sx * pt[0], y, pt[1]);
+        uvs.push(pt[0] / 24.0, yAbs / yMax);
+      }
+    }
+
+    var ringStride = 13;
+    for (var iu = 0; iu < nu; iu++) {
+      for (var iv = 0; iv < 12; iv++) {
+        var a = iu * ringStride + iv;
+        var b = (iu + 1) * ringStride + iv;
+        var c = (iu + 1) * ringStride + (iv + 1);
+        var d = iu * ringStride + (iv + 1);
+        if (sx * sy > 0) {
+          indices.push(a, b, c, a, c, d);
+        } else {
+          indices.push(a, c, b, a, d, c);
+        }
+      }
+    }
+
+    /* Cap the lug tip cleanly at y = sy * 23.8 mm */
+    var tipCenterIdx = positions.length / 3;
+    var tipY = sy * yMax;
+    var tipX = sx * 11.85;
+    var tipZ = (-1.80 + -4.95) * 0.5;
+    positions.push(tipX, tipY, tipZ);
+    uvs.push(0.5, 1.0);
+    var lastRingStart = nu * ringStride;
+    for (var iv = 0; iv < 12; iv++) {
+      var p1 = lastRingStart + iv;
+      var p2 = lastRingStart + iv + 1;
+      if (sx * sy > 0) {
+        indices.push(tipCenterIdx, p1, p2);
+      } else {
+        indices.push(tipCenterIdx, p2, p1);
+      }
+    }
+
+    var geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new T.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(function (pair) {
+    add('oysterFlankLug', buildUnifiedOysterFlankAndLug(pair[0], pair[1]), steel, 0, 0, 0);
+  });
+
+  /* --- C. CLOSE-FITTING TRIPLOCK CROWN & INTEGRAL CROWN-GUARD BRIDGE --- */
+  var CZ = -1.55;
+  var crownGrp = new T.Group();
+  crownGrp.name = 'crownAssembly';
+  crownGrp.position.set(0, 0, CZ);
+  W.add(crownGrp);
+
+  /* Threaded case tube (x = 18.8 to 20.8 mm) */
+  add('crownTube', new T.CylinderGeometry(2.55, 2.55, 2.0, 40).rotateZ(Math.PI / 2), steelP, 19.8, 0, 0, crownGrp);
+
+  /* Main Triplock crown barrel (x = 20.75 to 23.85 mm, radius = 3.85 mm) */
+  parts.crown = add('crown', new T.CylinderGeometry(3.85, 3.85, 3.10, 64).rotateZ(Math.PI / 2), steel, 22.30, 0, 0, crownGrp);
+
+  /* 24 crisp rounded knurling flutes */
+  for (var f = 0; f < 24; f++) {
+    var fa = (f / 24) * Math.PI * 2;
+    var fluteGeo = new T.CylinderGeometry(0.28, 0.28, 2.96, 12).rotateZ(Math.PI / 2);
+    var flute = add('crownFlute', fluteGeo, steelP, 22.30, Math.sin(fa) * 3.86, Math.cos(fa) * 3.86, crownGrp);
+  }
+
+  /* Domed outer crown cap (x = 23.85 to 24.35 mm) */
+  add('crownShoulder', new T.CylinderGeometry(3.18, 3.85, 0.28, 48).rotateZ(Math.PI / 2), steelP, 23.99, 0, 0, crownGrp);
+  add('crownCap', new T.CylinderGeometry(2.86, 3.18, 0.22, 48).rotateZ(Math.PI / 2), steelP, 24.24, 0, 0, crownGrp);
+
+  /* Embossed Rolex Coronet + Three Triplock Dots on Crown Face */
+  var crownFaceCanvas = document.createElement('canvas');
+  crownFaceCanvas.width = crownFaceCanvas.height = 256;
+  var cfx = crownFaceCanvas.getContext('2d');
+  drawRolexCoronet({ c: cfx, C: 128, k: 80 }, 0, -0.16, 0.92, '#3a3f44');
+  cfx.fillStyle = '#3a3f44';
+  [-0.36, 0, 0.36].forEach(function (dxDot) {
+    cfx.beginPath();
+    cfx.arc(128 + dxDot * 80, 128 + 0.56 * 80, 0.095 * 80, 0, Math.PI * 2);
+    cfx.fill();
+  });
+  var crownFaceTex = new T.CanvasTexture(crownFaceCanvas);
+  crownFaceTex.encoding = T.sRGBEncoding;
+  var crownEmblem = new T.Mesh(
+    new T.CircleGeometry(2.42, 36).rotateY(Math.PI / 2),
+    new T.MeshStandardMaterial({ map: crownFaceTex, transparent: true, metalness: 0.9, roughness: 0.24 })
+  );
+  crownEmblem.position.set(24.37, 0, 0);
+  crownGrp.add(crownEmblem);
+
+  /* Sculpted Integral Crown-Guard Shoulders (sweeping out from y = ±10.5 mm on R = 20.15 mm case wall
+     with a tight uniform 0.18 mm clearance gap around the R = 3.85 mm Triplock crown -> y = ±4.03 mm) */
+  function buildSmoothCrownGuard(sy) {
+    var s = new T.Shape();
+    if (sy > 0) {
+      s.moveTo(15.6, 10.5);
+      s.bezierCurveTo(18.9, 9.8, 21.1, 7.8, 22.35, 4.95);
+      s.quadraticCurveTo(22.65, 4.30, 22.05, 4.03);
+      s.lineTo(15.6, 4.03);
+    } else {
+      s.moveTo(15.6, -10.5);
+      s.bezierCurveTo(18.9, -9.8, 21.1, -7.8, 22.35, -4.95);
+      s.quadraticCurveTo(22.65, -4.30, 22.05, -4.03);
+      s.lineTo(15.6, -4.03);
+    }
+    s.closePath();
+
+    var g = new T.ExtrudeGeometry(s, {
+      depth: 5.4,
+      bevelEnabled: true,
+      bevelSize: 0.52,
+      bevelThickness: 0.58,
+      bevelSegments: 5,
+      curveSegments: 24
+    });
+    g.translate(0, 0, -4.25);
+    return g;
+  }
+
+  add('crownGuardUpper', buildSmoothCrownGuard(1), steelP, 0, 0, 0);
+  add('crownGuardLower', buildSmoothCrownGuard(-1), steelP, 0, 0, 0);
+
+  /* --- D. REALISTIC LARGER BLACK CERACHROM BEZEL (41.2 MM STEEL, R = 15.40–19.95 MM CERAMIC) + 3D PEARL --- */
+  parts.bezel = new T.Group();
+  parts.bezel.name = 'bezel';
+  W.add(parts.bezel);
+
+  /* 41.2 mm outer knurled steel bezel carrier (Ro = 20.6 mm, Ri = 20.05 mm, 120 scallops, z = 1.55 to 3.45 mm) */
+  add('bezelRing', gear(20.60, 20.05, 120, 15.30, 1.85, 1.55), steelP, 0, 0, 0, parts.bezel);
+
+  /* Inner steel retention bezel lip (r = 15.28 to 15.42 mm) */
+  add(
+    'bezelInnerLip',
+    lathe([
+      [15.26, 2.50],
+      [15.42, 3.62],
+      [15.30, 3.64],
+      [15.22, 2.50]
+    ], 180),
+    steelP, 0, 0, 0, parts.bezel
+  );
+
+  /* Outer sloped steel bezel rim (r = 19.94 to 20.20 mm) */
+  add(
+    'bezelOuterLip',
+    lathe([
+      [19.94, 3.58],
+      [20.22, 3.30],
+      [20.22, 2.95],
+      [19.86, 2.95]
+    ], 180),
+    steelP, 0, 0, 0, parts.bezel
+  );
+
+  /* 3D Solid Beveled Ceramic Bezel Ring Body (r = 15.40 to 19.95 mm, z = 3.25 to 3.58 mm) */
+  var ceramicRingShape = new T.Shape();
+  ceramicRingShape.absarc(0, 0, 19.94, 0, Math.PI * 2, false);
+  var ceramicHole = new T.Path();
+  ceramicHole.absarc(0, 0, 15.41, 0, Math.PI * 2, true);
+  ceramicRingShape.holes.push(ceramicHole);
+  var ceramicRingGeo = new T.ExtrudeGeometry(ceramicRingShape, {
+    depth: 0.28,
+    bevelEnabled: true,
+    bevelSize: 0.04,
+    bevelThickness: 0.04,
+    bevelSegments: 2,
+    curveSegments: 180
+  });
+  ceramicRingGeo.translate(0, 0, 3.26);
+  add('bezelCeramicBody', ceramicRingGeo, ceramicBodyM, 0, 0, 0, parts.bezel);
+
+  /* Cerachrom Bezel Insert Top Cap with Explicit Planar UVs: u = 0.5 + x/(2*19.95), v = 0.5 + y/(2*19.95) */
+  var insertCapGeo = new T.RingGeometry(15.40, 19.95, 256, 1);
+  var ipos = insertCapGeo.attributes.position;
+  var iuv = insertCapGeo.attributes.uv;
+  for (var ii = 0; ii < ipos.count; ii++) {
+    var ix = ipos.getX(ii);
+    var iy = ipos.getY(ii);
+    iuv.setXY(ii, 0.5 + ix / (2 * 19.95), 0.5 + iy / (2 * 19.95));
+  }
+  iuv.needsUpdate = true;
+  add('bezelInsert', insertCapGeo, insertM, 0, 0, 3.59, parts.bezel);
+
+  /* 3D Raised Round Luminous Pearl & Platinum Bezel Cup at 12 o'clock (y = +17.75 mm, z = +3.68 mm) */
+  var pearlCupGeo = new T.CylinderGeometry(0.76, 0.82, 0.26, 40).rotateX(Math.PI / 2);
+  add('bezelPearlCup', pearlCupGeo, whiteGoldM, 0, 17.75, 3.63, parts.bezel);
+
+  var pearlDomeGeo = new T.SphereGeometry(0.60, 36, 24, 0, Math.PI * 2, 0, Math.PI * 0.58);
+  pearlDomeGeo.rotateX(Math.PI / 2);
+  add('bezelPearlDome', pearlDomeGeo, lumeM, 0, 17.75, 3.68, parts.bezel);
+
+  /* --- E. ANGLED ENGRAVED REHAUT (R = 14.55–15.40 MM), DIAL & SAPPHIRE CRYSTAL + CYCLOPS --- */
+  var rehGeo = new T.RingGeometry(14.55, 15.40, 180, 1);
+  var rpos = rehGeo.attributes.position;
+  var ruv = rehGeo.attributes.uv;
+  for (var ri = 0; ri < rpos.count; ri++) {
+    var rx = rpos.getX(ri), ry = rpos.getY(ri);
+    var rrDist = Math.hypot(rx, ry);
+    var slopeZ = ((rrDist - 14.55) / 0.85) * 0.95;
+    rpos.setZ(ri, slopeZ);
+    ruv.setXY(ri, 0.5 + rx / (2 * 15.40), 0.5 + ry / (2 * 15.40));
+  }
+  rehGeo.computeVertexNormals();
+  ruv.needsUpdate = true;
+  add('rehaut', rehGeo, rehM, 0, 0, 1.70);
+
+  /* Jet-Black Lacquer Dial at z = +1.70 mm (R = 14.55 mm) */
+  parts.dial = add('dial', new T.CircleGeometry(14.55, 180), dialM, 0, 0, 1.70);
+
+  /* Flat Anti-Reflective Sapphire Crystal at z = +3.65 mm */
+  parts.crystal = add(
+    'crystal',
+    lathe([
+      [0, 3.82],
+      [15.28, 3.82],
+      [15.40, 3.62],
+      [15.40, 2.65],
+      [0, 2.65]
+    ], 180),
+    glassM
+  );
+  parts.crystal.castShadow = false;
+
+  /* 2.5x Cyclops Magnifier Lens over 3 o'clock Date Window (x = 9.25 mm, y = 0, z = 3.82 mm) */
+  var lensM = new T.MeshPhysicalMaterial({
+    color: 0xe6f2ff,
+    transparent: true,
+    opacity: 0.08,
+    roughness: 0.02,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.01,
+    envMapIntensity: 1.75,
+    depthWrite: false
+  });
+  var cyclopsGeo = new T.ExtrudeGeometry(rr(6.1, 4.3, 1.15), {
+    depth: 0.48,
+    bevelEnabled: true,
+    bevelSize: 0.68,
+    bevelThickness: 0.86,
+    bevelSegments: 10,
+    curveSegments: 16
+  });
+  cyclopsGeo.translate(0, 0, 3.82);
+  var lens = add('cyclops', cyclopsGeo, lensM, 9.25, 0, 0);
+  lens.castShadow = false;
+
+  /* --- F. CONTINUOUS CURVED SOLID END-LINKS (SEL) & OYSTER BRACELET STRICTLY BELOW BEZEL --- */
+  /*
+     Lug inner opening = 21.0 mm (x = -10.5 to +10.5 mm).
+     SEL width = 20.9 mm (x = -10.45 to +10.45 mm), nestled flush against the R = 20.15 mm case wall
+     and tucked strictly below the bezel bottom (z <= +1.35 mm < bezel bottom z = +1.55 mm).
+  */
+  function buildCurvedSEL(sy) {
+    var nu = 18;
+    var positions = [];
+    var uvs = [];
+    var indices = [];
+
+    for (var iu = 0; iu <= nu; iu++) {
+      var u = iu / nu;
+      var yAbs = 17.5 + u * (22.6 - 17.5); // 17.5 mm (butted inside R=20.15 case wall) -> 22.6 mm
+      var y = sy * yAbs;
+      /* Curves smoothly down from zTop = +1.35 mm (strictly below bezel z = +1.55 mm) to -1.80 mm */
+      var zTop = 1.35 - 3.15 * Math.pow(u, 1.15);
+      var zBot = -4.60 - 1.00 * u;
+      var xHalf = 10.45;
+      var bev = 0.26;
+
+      var sec = [
+        [-xHalf, zBot + bev],
+        [-xHalf, zTop - bev],
+        [-xHalf + bev, zTop],
+        [xHalf - bev, zTop],
+        [xHalf, zTop - bev],
+        [xHalf, zBot + bev],
+        [xHalf - bev, zBot],
+        [-xHalf + bev, zBot]
+      ];
+      for (var iv = 0; iv <= sec.length; iv++) {
+        var pt = sec[iv % sec.length];
+        positions.push(pt[0], y, pt[1]);
+        uvs.push(iv / sec.length, u);
+      }
+    }
+
+    var stride = 9;
+    for (var iu = 0; iu < nu; iu++) {
+      for (var iv = 0; iv < 8; iv++) {
+        var a = iu * stride + iv;
+        var b = (iu + 1) * stride + iv;
+        var c = (iu + 1) * stride + (iv + 1);
+        var d = iu * stride + (iv + 1);
+        if (sy > 0) {
+          indices.push(a, b, c, a, c, d);
+        } else {
+          indices.push(a, c, b, a, d, c);
+        }
+      }
+    }
+
+    var geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new T.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  [1, -1].forEach(function (sy) {
+    add('solidEndLink', buildCurvedSEL(sy), steel, 0, 0, 0);
+
+    /* Raised center Oyster link hood on SEL (strictly z <= +1.42 mm, below bezel bottom z = +1.55 mm) */
+    var hoodGeo = new T.ExtrudeGeometry(rr(10.2, 4.4, 0.5), {
+      depth: 2.2,
+      bevelEnabled: true,
+      bevelSize: 0.25,
+      bevelThickness: 0.28,
+      bevelSegments: 3
+    });
+    hoodGeo.rotateX(sy * -0.45);
+    add('selCenterHood', hoodGeo, steel, 0, sy * 20.4, -2.55);
+  });
+
+  /* Articulated 3-link Oyster bracelet (V5).
+     The bracelet now STARTS at the solid end-link / lug tip (y = +/-22.6 mm, between the lugs),
+     with its top face flush with the top of the lugs (z = -1.75 mm), and leaves the lugs outward
+     before wrapping down to the clasp. In V4 the path started at the centre of the caseback
+     (y = 0), so links ran straight under the back case. That is removed here.
+     Half path (y >= 0) = cubic Bezier  A (lug)  ->  B (clasp centre);  other half is its mirror. */
+  var yPivot = 22.6;
+  var zPivot = -3.7;      /* link half-thickness 1.95 -> top face at -1.75 mm = lug tip top (-1.80) */
+  var zClasp = -41.0;
+
+  function braceletHalf(t) {
+    var u = 1 - t;
+    var b0 = u * u * u, b1 = 3 * u * u * t, b2 = 3 * u * t * t, b3 = t * t * t;
+    return {
+      y: b0 * yPivot + b1 * (yPivot + 10.0) + b2 * 27.0 + b3 * 0.0,
+      z: b0 * zPivot + b1 * (zPivot - 2.5) + b2 * zClasp + b3 * zClasp
+    };
+  }
+
+  var pts = [];
+  var BL = 0;
+  var N_HALF = 400;
+  for (var i = 0; i <= 2 * N_HALF; i++) {
+    var hp;
+    if (i <= N_HALF) {
+      hp = braceletHalf(i / N_HALF);
+    } else {
+      hp = braceletHalf((2 * N_HALF - i) / N_HALF);
+      hp = { y: -hp.y, z: hp.z };
+    }
+    if (i > 0) {
+      BL += Math.hypot(hp.y - pts[i - 1].y, hp.z - pts[i - 1].z);
+    }
+    pts.push({ y: hp.y, z: hp.z, s: BL });
+  }
+  for (var i = 0; i < pts.length; i++) {
+    var prev = pts[Math.max(0, i - 1)];
+    var next = pts[Math.min(pts.length - 1, i + 1)];
+    pts[i].ty = next.y - prev.y;
+    pts[i].tz = next.z - prev.z;
+  }
+
+  function atArc(s) {
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i].s >= s) {
+        var a = pts[i - 1], b = pts[i];
+        var f = (s - a.s) / ((b.s - a.s) || 1);
+        return {
+          y: a.y + (b.y - a.y) * f,
+          z: a.z + (b.z - a.z) * f,
+          ty: a.ty + (b.ty - a.ty) * f,
+          tz: a.tz + (b.tz - a.tz) * f
+        };
+      }
+    }
+    return pts[pts.length - 1];
+  }
+
+  var linkOpts = {
+    depth: 3.1,
+    bevelEnabled: true,
+    bevelSize: 0.36,
+    bevelThickness: 0.40,
+    bevelSegments: 3,
+    curveSegments: 8
+  };
+  var numRows = Math.round(BL / 8.6);
+  var pitch = BL / numRows;
+  var linkLen = pitch - 0.48;
+  var centerLinkGeo = new T.ExtrudeGeometry(rr(10.2, linkLen, 0.95), linkOpts);
+  centerLinkGeo.translate(0, 0, -1.55);
+  var outerLinkGeo = new T.ExtrudeGeometry(rr(4.8, linkLen, 0.85), linkOpts);
+  outerLinkGeo.translate(0, 0, -1.55);
+  /* half-length outer links that butt directly against the solid end-links at both lugs */
+  var endOuterGeo = new T.ExtrudeGeometry(rr(4.8, linkLen / 2, 0.85), linkOpts);
+  endOuterGeo.translate(0, 0, -1.55);
+
+  /* V6: the clasp is a solid swept along the bracelet curve; the links taper to the clasp width and
+     the last links on each side run INTO the clasp ends, so the closure and strap form one
+     continuous piece with no gap between them. */
+  var CLASP_HALF = 17.4;                       /* half length of the clasp along the bracelet (mm) */
+  var LINK_HX = linkLen / 2 + 0.36;            /* half length of a link incl. bevel */
+  function linkWidthScale(d) {
+    var t = Math.min(1, Math.max(0, (45 - d) / (45 - 17.5)));
+    return 1 - 0.16 * t;                        /* 1.00 near the lugs -> 0.84 at the clasp */
+  }
+  function linkVisible(d) {
+    /* skip links that are completely hidden inside the clasp; keep any that emerge >= 1.5 mm */
+    return d + LINK_HX > CLASP_HALF + 1.5;
+  }
+
+  for (var r = 0; r <= numRows; r++) {
+    var sCenter = (r + 0.5) * pitch;
+    var sOuter = r * pitch;
+    var dC = Math.abs(sCenter - BL / 2);
+    var dO = Math.abs(sOuter - BL / 2);
+
+    if (r < numRows && linkVisible(dC)) {
+      var pc = atArc(sCenter);
+      var widthScale = linkWidthScale(dC);
+      var mc = add('braceletCentreLink', centerLinkGeo, steel, 0, pc.y, pc.z);
+      mc.scale.x = widthScale;
+      mc.rotation.x = Math.atan2(pc.tz, pc.ty);
+    }
+
+    if (r === 0 || r === numRows) {
+      var sEnd = (r === 0) ? (0.24 + linkLen / 4) : (BL - 0.24 - linkLen / 4);
+      var pe = atArc(sEnd);
+      [-1, 1].forEach(function (sx) {
+        var me = add('braceletEndLink', endOuterGeo, steel, sx * 7.85, pe.y, pe.z);
+        me.rotation.x = Math.atan2(pe.tz, pe.ty);
+      });
+    } else if (linkVisible(dO)) {
+      var po = atArc(sOuter);
+      var widthScaleO = linkWidthScale(dO);
+      [-1, 1].forEach(function (sx) {
+        var mo = add('braceletSideLink', outerLinkGeo, steel, sx * 7.85 * widthScaleO, po.y, po.z);
+        mo.scale.x = widthScaleO;
+        mo.rotation.x = Math.atan2(po.tz, po.ty);
+      });
+    }
+  }
+
+  /* Oysterlock clasp (V8): rounded-rectangle section swept along the bracelet curve, centred on the
+     link centre-line (z = -41 mm at the clasp centre), plan corners rounded at both ends. */
+  var CLASP_T = 4.7;                           /* thickness (mm) */
+  function buildClaspSweep() {
+    var ns = 72, CW = 18.24, rc = 0.85, Rend = 1.8, nP = 20;
+    var half = BL / 2;
+    var positions = [], uvs = [], indices = [], rings = [];
+
+    function profile(hw, hh) {
+      var out = [];
+      var cs = [[hw - rc, hh - rc, 0], [-(hw - rc), hh - rc, 90], [-(hw - rc), -(hh - rc), 180], [hw - rc, -(hh - rc), 270]];
+      cs.forEach(function (c) {
+        for (var kk = 0; kk <= 4; kk++) {
+          var ang = (c[2] + kk * 22.5) * Math.PI / 180;
+          out.push([c[0] + rc * Math.cos(ang), c[1] + rc * Math.sin(ang)]);
+        }
+      });
+      return out;
+    }
+
+    for (var k = 0; k <= ns; k++) {
+      var d = -CLASP_HALF + 2 * CLASP_HALF * k / ns;
+      var pp = atArc(half + d);
+      var tl = Math.hypot(pp.ty, pp.tz) || 1;
+      var ny = -pp.tz / tl, nz = pp.ty / tl;      /* outward normal of the bracelet curve */
+      var e = CLASP_HALF - Math.abs(d);
+      var w = CW;
+      if (e < Rend) {
+        var q = Rend - e;
+        w = CW - 2 * (Rend - Math.sqrt(Math.max(0, Rend * Rend - q * q)));
+      }
+      var pr = profile(w / 2, CLASP_T / 2);
+      var ring = [];
+      for (var i = 0; i < nP; i++) {
+        var P = [pr[i][0], pp.y + ny * pr[i][1], pp.z + nz * pr[i][1]];
+        ring.push(P);
+        positions.push(P[0], P[1], P[2]);
+        uvs.push(i / nP, k / ns);
+      }
+      rings.push({ pts: ring, c: [0, pp.y, pp.z] });
+    }
+    for (var k2 = 0; k2 < ns; k2++) {
+      for (var i2 = 0; i2 < nP; i2++) {
+        var a0 = k2 * nP + i2, b0 = (k2 + 1) * nP + i2;
+        var c0 = (k2 + 1) * nP + (i2 + 1) % nP, d0 = k2 * nP + (i2 + 1) % nP;
+        indices.push(a0, b0, c0, a0, c0, d0);
+      }
+    }
+    /* flat end caps (own vertices so they do not smear the side shading) */
+    [0, ns].forEach(function (kEnd) {
+      var base = positions.length / 3;
+      rings[kEnd].pts.forEach(function (P) {
+        positions.push(P[0], P[1], P[2]);
+        uvs.push(0.5, 0.5);
+      });
+      var ci = positions.length / 3;
+      positions.push(rings[kEnd].c[0], rings[kEnd].c[1], rings[kEnd].c[2]);
+      uvs.push(0.5, 0.5);
+      for (var j = 0; j < nP; j++) {
+        if (kEnd === 0) indices.push(ci, base + (j + 1) % nP, base + j);
+        else indices.push(ci, base + j, base + (j + 1) % nP);
+      }
+    });
+
+    var geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new T.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
+  }
+  add('clasp', buildClaspSweep(), steel, 0, 0, 0);
+
+  /* Clasp lid crown: polished cross-band + large Rolex coronet with a U-shaped lower edge, carried in a
+     group that sits ON the clasp surface and follows the bracelet curve (local +z = outward normal). */
+  var CL_W = 17.0, CL_H = 7.6;
+  var lidPt = atArc(BL / 2 + 9.6);             /* ~9.6 mm from the clasp centre, on the 6 o'clock side */
+  var lid = new T.Group();
+  lid.name = 'claspLid';
+  lid.position.set(0, lidPt.y, lidPt.z);
+  lid.rotation.x = Math.atan2(lidPt.tz, lidPt.ty);
+  W.add(lid);
+
+  var bandGeo = new T.ExtrudeGeometry(rr(CL_W, CL_H, 0.7), {
+    depth: 0.22,
+    bevelEnabled: true,
+    bevelSize: 0.08,
+    bevelThickness: 0.08,
+    bevelSegments: 2,
+    curveSegments: 6
+  });
+  add('claspBand', bandGeo, steelP, 0, 0, CLASP_T / 2 - 0.02, lid);
+
+  var CLK = 60.2;                              /* canvas px per mm */
+  var claspLogoCanvas = document.createElement('canvas');
+  claspLogoCanvas.width = 1024;
+  claspLogoCanvas.height = Math.round(CL_H * CLK);
+  var clpCtx = claspLogoCanvas.getContext('2d');
+  var cw = claspLogoCanvas.width, ch = claspLogoCanvas.height;
+
+  var seamY = ch * 0.80, uHalf = 3.5 * CLK, uDip = 1.0 * CLK;
+  function seamPath() {
+    clpCtx.beginPath();
+    clpCtx.moveTo(0, seamY);
+    clpCtx.lineTo(cw / 2 - uHalf - 0.9 * CLK, seamY);
+    clpCtx.bezierCurveTo(cw / 2 - uHalf, seamY, cw / 2 - uHalf * 0.8, seamY + uDip, cw / 2, seamY + uDip);
+    clpCtx.bezierCurveTo(cw / 2 + uHalf * 0.8, seamY + uDip, cw / 2 + uHalf, seamY, cw / 2 + uHalf + 0.9 * CLK, seamY);
+    clpCtx.lineTo(cw, seamY);
+  }
+  clpCtx.lineJoin = 'round';
+  clpCtx.strokeStyle = 'rgba(255,255,255,0.55)';
+  clpCtx.lineWidth = 0.20 * CLK;
+  clpCtx.save(); clpCtx.translate(0, 0.10 * CLK); seamPath(); clpCtx.stroke(); clpCtx.restore();
+  clpCtx.strokeStyle = '#3d4247';
+  clpCtx.lineWidth = 0.13 * CLK;
+  seamPath(); clpCtx.stroke();
+
+  clpCtx.save();
+  clpCtx.translate(cw / 2, ch * 0.40);
+  drawRolexCoronet({ c: clpCtx, C: 0, k: 1 }, 0, 0.02, 196, '#30353a');
+  clpCtx.restore();
+  clpCtx.save();
+  clpCtx.translate(cw / 2, ch * 0.40);
+  drawRolexCoronet({ c: clpCtx, C: 0, k: 1 }, 0, 0, 188, '#eef1f3');
+  clpCtx.restore();
+
+  var claspLogoTex = new T.CanvasTexture(claspLogoCanvas);
+  claspLogoTex.encoding = T.sRGBEncoding;
+  claspLogoTex.anisotropy = maxAniso;
+  var claspLogo = new T.Mesh(
+    new T.PlaneGeometry(CL_W, CL_H),
+    new T.MeshStandardMaterial({
+      map: claspLogoTex,
+      transparent: true,
+      metalness: 0.85,
+      roughness: 0.22,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2
+    })
+  );
+  /* local frame at the clasp: +z outward, +y along the bracelet (down on the wrist side) -> a turn of
+     180 deg about z keeps the coronet upright and un-mirrored when seen from the back */
+  claspLogo.rotation.z = Math.PI;
+  claspLogo.position.set(0, 0, CLASP_T / 2 + 0.30 + 0.02);
+  claspLogo.userData.noExport = true;
+  lid.add(claspLogo);
+
+  /* --- G. WHITE-GOLD MERCEDES HOUR HAND, SWORD MINUTE HAND & LOLLIPOP SECONDS HAND --- */
+  function poly(pts, mat, depth, zOff) {
+    var s = new T.Shape();
+    pts.forEach(function (p, i) {
+      i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1]);
+    });
+    s.closePath();
+    var m = new T.Mesh(new T.ExtrudeGeometry(s, { depth: depth, bevelEnabled: false }), mat);
+    m.position.z = zOff;
+    m.castShadow = true;
+    return m;
+  }
+
+  function makeHandGroup(name) {
+    var g = new T.Group();
+    g.name = name;
+    W.add(g);
+    return g;
+  }
+
+  /* Mercedes Hour Hand */
+  parts.hr = makeHandGroup('hourHand');
+  parts.hr.add(poly([[0, 8.2], [0.40, 7.3], [0.65, -1.35], [-0.65, -1.35], [-0.40, 7.3]], whiteGoldM, 0.25, 0));
+  parts.hr.add(poly([[-0.30, 0.75], [0.30, 0.75], [0.26, 3.1], [-0.26, 3.1]], lumeM, 0.13, 0.25));
+  /* V8: Mercedes circle, rim and 3 spokes reduced by a further 20 % from V7 (0.8 * 0.8 = 0.64), about (0, 5.15) */
+  var mercGrp = new T.Group();
+  mercGrp.position.set(0, 5.15, 0);
+  mercGrp.scale.set(0.64, 0.64, 1);
+  parts.hr.add(mercGrp);
+  var mercLume = new T.Mesh(new T.CircleGeometry(1.86, 48), lumeM);
+  mercLume.position.set(0, 0, 0.26);
+  mercGrp.add(mercLume);
+  var mercRim = new T.Mesh(new T.RingGeometry(1.82, 2.22, 48), whiteGoldM);
+  mercRim.position.set(0, 0, 0.28);
+  mercGrp.add(mercRim);
+  [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3].forEach(function (ang) {
+    var spoke = poly([[-0.17, 0], [0.17, 0], [0.14, 1.86], [-0.14, 1.86]], whiteGoldM, 0.15, 0.27);
+    var spGrp = new T.Group();
+    spGrp.rotation.z = ang;
+    spGrp.add(spoke);
+    mercGrp.add(spGrp);
+  });
+
+  /* Sword Minute Hand */
+  parts.mn = makeHandGroup('minuteHand');
+  parts.mn.add(poly([[0, 12.8], [0.74, 11.2], [0.82, -1.5], [-0.82, -1.5], [-0.74, 11.2]], whiteGoldM, 0.25, 0));
+  parts.mn.add(poly([[0, 11.5], [0.40, 10.6], [0.44, 1.05], [-0.44, 1.05], [-0.40, 10.6]], lumeM, 0.13, 0.26));
+
+  /* Lollipop Sweep Seconds Hand */
+  parts.cs = makeHandGroup('secondsHand');
+  parts.cs.add(poly([[0, 13.4], [0.15, 12.9], [0.21, -3.6], [-0.21, -3.6], [-0.15, 12.9]], whiteGoldM, 0.18, 2.88));
+  parts.cs.add(poly([[-0.46, -3.6], [0.46, -3.6], [0.46, -1.1], [-0.46, -1.1]], whiteGoldM, 0.18, 2.88));
+  var secLume = new T.Mesh(new T.CylinderGeometry(0.78, 0.78, 0.16, 32).rotateX(Math.PI / 2), lumeM);
+  secLume.position.set(0, 8.2, 2.98);
+  parts.cs.add(secLume);
+  var secRim = new T.Mesh(new T.RingGeometry(0.76, 1.00, 32), whiteGoldM);
+  secRim.position.set(0, 8.2, 3.07);
+  parts.cs.add(secRim);
+
+  add('hub', new T.CylinderGeometry(1.14, 1.14, 0.48, 40).rotateX(Math.PI / 2), whiteGoldM, 0, 0, 3.14);
+
+  /* ============================================================================
+     8. STUDIO KEY & RIM LIGHTING + GROUND CONTACT SHADOW
+     ============================================================================ */
+  var gp = new T.Mesh(new T.PlaneGeometry(420, 420), new T.ShadowMaterial({ opacity: 0.38 }));
+  gp.position.z = -48;
+  gp.receiveShadow = true;
+  S.add(gp);
+
+  var keyLight = new T.DirectionalLight(0xffffff, 2.35);
+  keyLight.position.set(-38, 68, 92);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  var sc = keyLight.shadow.camera;
+  sc.left = -65;
+  sc.right = 65;
+  sc.top = 65;
+  sc.bottom = -65;
+  sc.far = 280;
+  keyLight.shadow.bias = -0.0004;
+  keyLight.shadow.normalBias = 0.025;
+  S.add(keyLight);
+
+  var rimLight = new T.DirectionalLight(0xdce8ff, 0.95);
+  rimLight.position.set(55, -45, 65);
+  S.add(rimLight);
+
+  S.add(new T.HemisphereLight(0xffffff, 0x3b4861, 0.35));
+
+  /* ============================================================================
+     9. INTERACTIVE CAMERA ORBIT, PINCH-TO-ZOOM, EXPLODED CAD VIEW & LIVE HANDS
+     ============================================================================ */
+  var th = 0, ph = 0, dist = 196, tt = 0, tp = 0, td = 196;
+  var auto = false;
+  var drag = false, lx = 0, ly = 0, ptrs = {}, pd = 0, explode = 0, tex = 0;
+
+  function setView(a, b) {
+    tt = a;
+    tp = b;
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    cv.setPointerCapture(e.pointerId);
+    ptrs[e.pointerId] = [e.clientX, e.clientY];
+    drag = true;
+    auto = false;
+    $('br').classList.remove('p');
+    lx = e.clientX;
+    ly = e.clientY;
+    cv.style.cursor = 'grabbing';
+  });
+
+  cv.addEventListener('pointermove', function (e) {
+    if (!ptrs[e.pointerId]) return;
+    ptrs[e.pointerId] = [e.clientX, e.clientY];
+    var ks = Object.keys(ptrs);
+    if (ks.length === 2) {
+      var a = ptrs[ks[0]], b = ptrs[ks[1]];
+      var d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pd) td = Math.min(400, Math.max(68, td * pd / d));
+      pd = d;
+      return;
+    }
+    tt -= (e.clientX - lx) * 0.008;
+    tp = Math.max(-1.42, Math.min(1.42, tp - (e.clientY - ly) * 0.008));
+    lx = e.clientX;
+    ly = e.clientY;
+  });
+
+  function up(e) {
+    delete ptrs[e.pointerId];
+    pd = 0;
+    drag = false;
+    cv.style.cursor = 'grab';
+  }
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+
+  cv.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    td = Math.min(400, Math.max(68, td * (1 + e.deltaY * 0.001)));
+  }, { passive: false });
+
+  $('bv').onclick = function () { setView(0, 0); td = 196; auto = false; $('br').classList.remove('p'); };
+  $('bs').onclick = function () { setView(Math.PI / 2 * 0.92, 0.12); td = 185; auto = false; $('br').classList.remove('p'); };
+  $('bk').onclick = function () { setView(Math.PI, 0); td = 196; auto = false; $('br').classList.remove('p'); };
+  $('bx').onclick = function () {
+    tex = tex ? 0 : 1;
+    $('bx').textContent = tex ? 'Assemble' : 'Exploded';
+  };
+  $('br').onclick = function () {
+    auto = !auto;
+    $('br').classList.toggle('p', auto);
+  };
+
+  function resize() {
+    var w = window.innerWidth, h = window.innerHeight;
+    R.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.fov = (w / h < 0.8) ? 42 : 28;
+    cam.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  var exZ = { case: 0, bezel: 15, dial: 5.5, crystal: 25, hr: 9.5, mn: 13.5, cs: 18 };
+
+  function loop() {
+    if (auto) tt += 0.0055;
+    th += (tt - th) * 0.1;
+    ph += (tp - ph) * 0.1;
+    dist += (td - dist) * 0.1;
+    explode += (tex - explode) * 0.08;
+
+    cam.position.set(
+      Math.sin(th) * Math.cos(ph) * dist,
+      Math.sin(ph) * dist,
+      Math.cos(th) * Math.cos(ph) * dist
+    );
+    cam.lookAt(0, 0, 0);
+    cam.up.set(0, 1, 0);
+
+    ['dial', 'crystal', 'bezel'].forEach(function (n) {
+      var baseZ = ({ dial: 1.70, crystal: 0, bezel: 0 })[n];
+      parts[n].position.z = baseZ + explode * exZ[n];
+    });
+    lens.position.z = explode * exZ.crystal;
+
+    ['hr', 'mn', 'cs'].forEach(function (n) {
+      var baseZ = ({ hr: 2.18, mn: 2.58, cs: 0 })[n];
+      parts[n].position.z = baseZ + explode * exZ[n];
+    });
+
+    /* Real-time mechanical sweep movement (Calibre 3235, 28,800 vph = 8 beats/sec) */
+    var now = new Date();
+    var sec = now.getSeconds() + Math.floor(now.getMilliseconds() / 125) * 0.125;
+    var min = now.getMinutes() + sec / 60;
+    var hr = (now.getHours() % 12) + min / 60;
+
+    parts.cs.rotation.z = -sec * (Math.PI / 30);
+    parts.mn.rotation.z = -min * (Math.PI / 30);
+    parts.hr.rotation.z = -hr * (Math.PI / 6);
+
+    R.render(S, cam);
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  /* ============================================================================
+     10. SETTINGS PANEL & WORLD-SPACE MILLIMETER ASCII STL EXPORT
+     ============================================================================ */
+  $('bt').onclick = function () { $('p').classList.toggle('h'); };
+  $('bz2').oninput = function () {
+    parts.bezel.rotation.z = -Number(this.value) * Math.PI / 180;
+  };
+  $('dt').onchange = function () {
+    HAS_DATE = this.checked;
+    lens.visible = HAS_DATE;
+    setDial();
+  };
+
+  function markSwatch(sel, activeBtn) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      el.classList.toggle('on', el === activeBtn);
+    });
+  }
+
+  document.querySelectorAll('[data-d]').forEach(function (b) {
+    b.onclick = function () {
+      setDial(b.dataset.d);
+      markSwatch('[data-d]', b);
+    };
+  });
+
+  var BG_MAP = { navy: 0x0b1730, light: 0xe9ebee, black: 0x000000 };
+  document.querySelectorAll('[data-g]').forEach(function (b) {
+    b.onclick = function () {
+      var k = b.dataset.g;
+      S.background = new T.Color(BG_MAP[k]);
+      gp.material.opacity = (k === 'light') ? 0.16 : 0.42;
+      document.body.style.color = (k === 'light') ? '#16191d' : '#eceef1';
+      document.documentElement.style.setProperty(
+        '--card',
+        (k === 'light') ? 'rgba(255, 255, 255, 0.84)' : 'rgba(14, 24, 46, 0.82)'
+      );
+      document.documentElement.style.setProperty(
+        '--bd',
+        (k === 'light') ? 'rgba(0, 0, 0, 0.12)' : 'rgba(255, 255, 255, 0.16)'
+      );
+      markSwatch('[data-g]', b);
+    };
+  });
+
+  function exportSTL() {
+    W.updateMatrixWorld(true);
+    var out = ['solid rolex_submariner_v8'];
+    var a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), n = new T.Vector3();
+    var triCount = 0;
+
+    W.traverse(function (o) {
+      if (!o.isMesh || !o.visible || o === parts.crystal || o === lens || o.userData.noExport) return;
+      var gm = o.geometry;
+      var pos = gm.attributes.position;
+      var ix = gm.index;
+      var m = o.matrixWorld;
+      var nT = ix ? ix.count / 3 : pos.count / 3;
+
+      for (var i = 0; i < nT; i++) {
+        var i0 = ix ? ix.getX(i * 3) : i * 3;
+        var i1 = ix ? ix.getX(i * 3 + 1) : i * 3 + 1;
+        var i2 = ix ? ix.getX(i * 3 + 2) : i * 3 + 2;
+
+        a.fromBufferAttribute(pos, i0).applyMatrix4(m);
+        b.fromBufferAttribute(pos, i1).applyMatrix4(m);
+        c.fromBufferAttribute(pos, i2).applyMatrix4(m);
+
+        n.subVectors(c, b).cross(new T.Vector3().subVectors(a, b)).normalize();
+        if (isNaN(n.x)) continue;
+
+        out.push(
+          'facet normal ' + n.x.toFixed(5) + ' ' + n.y.toFixed(5) + ' ' + n.z.toFixed(5),
+          '  outer loop',
+          '    vertex ' + a.x.toFixed(4) + ' ' + a.y.toFixed(4) + ' ' + a.z.toFixed(4),
+          '    vertex ' + b.x.toFixed(4) + ' ' + b.y.toFixed(4) + ' ' + b.z.toFixed(4),
+          '    vertex ' + c.x.toFixed(4) + ' ' + c.y.toFixed(4) + ' ' + c.z.toFixed(4),
+          '  endloop',
+          'endfacet'
+        );
+        triCount++;
+      }
+    });
+
+    out.push('endsolid rolex_submariner_v8');
+    return { txt: out.join('\n'), n: triCount };
+  }
+
+  $('be').onclick = function () {
+    var res = exportSTL();
+    var blob = new Blob([res.txt], { type: 'model/stl' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'Rolex_Submariner_V8.stl';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    $('s').textContent = res.n.toLocaleString() + ' triangles exported (Rolex_Submariner_V8.stl)';
+  };
+
+  $('m').textContent = 'Rendered with WebGL2 · PBR + soft shadows';
+  $('s').textContent = '41 mm · Oystersteel · Cerachrom bezel · Oyster bracelet';
+})();
+</script>
+</body>
+</html>
